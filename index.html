@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SUPER INTELLIGENT BRAAM v16 — Cyber-Studio Master</title>
+<style>
+  :root {
+    --bg: #07090f;
+    --panel: #0e1320;
+    --panel-alt: #131a2b;
+    --border: #1e2942;
+    --cyan: #00f0ff;
+    --magenta: #ff2a85;
+    --amber: #ffb800;
+    --green: #00e676;
+    --text: #e2e8f0;
+    --muted: #7c8ba8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 12px;
+    background: radial-gradient(circle at 50% 0%, #11182d 0%, var(--bg) 75%);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    user-select: none; -webkit-user-select: none;
+  }
+  .studio {
+    max-width: 1180px; margin: 0 auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.75), 0 0 30px rgba(0,240,255,0.08);
+    overflow: hidden;
+  }
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 12px 16px;
+    background: linear-gradient(90deg, #0a0f1c, #131b30);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { font-weight: 800; letter-spacing: 1.5px; font-size: 15px; color: var(--cyan); text-shadow: 0 0 12px rgba(0,240,255,0.5); }
+  .brand span { color: var(--magenta); }
+  .top-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .btn {
+    background: var(--panel-alt); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all 0.12s;
+  }
+  .btn:hover { border-color: var(--cyan); color: var(--cyan); }
+  .btn.active { background: rgba(0,240,255,0.16); border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 12px rgba(0,240,255,0.25); }
+  .btn.fire {
+    background: linear-gradient(135deg, #ff2a85, #ff6a00);
+    color: #fff; border: none; padding: 10px 18px; font-size: 13px; letter-spacing: 1px;
+    box-shadow: 0 0 20px rgba(255,42,133,0.45);
+  }
+  .btn.fire:active { transform: scale(0.97); }
+  .master-box {
+    display: flex; align-items: center; gap: 8px;
+    background: #090d16; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+  }
+  .meter-wrap { display: flex; flex-direction: column; gap: 3px; width: 90px; }
+  .meter-bar { height: 5px; background: #182035; border-radius: 3px; overflow: hidden; }
+  .meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--green), var(--amber), var(--magenta)); transition: width 0.04s linear; }
+  .clip-led {
+    width: 14px; height: 14px; border-radius: 3px; background: #26141c;
+    border: 1px solid #4a1c2d; cursor: pointer; font-size: 8px; display: flex; align-items: center; justify-content: center; color: #ff6b8b;
+  }
+  .clip-led.clipped { background: #ff1744; color: #fff; box-shadow: 0 0 10px #ff1744; }
+  .grid-main {
+    display: grid; grid-template-columns: 260px 1fr 270px; gap: 12px; padding: 12px;
+  }
+  @media (max-width: 920px) { .grid-main { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel-alt); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px;
+  }
+  .card h3 {
+    margin: 0 0 10px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px;
+    color: var(--muted); display: flex; justify-content: space-between; align-items: center;
+  }
+  /* iPhone Touch-Locked Rotary Knob */
+  .knob-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 0; }
+  .big-knob-wrap {
+    position: relative; width: 156px; height: 156px;
+    touch-action: none; -webkit-user-select: none; user-select: none;
+    cursor: ns-resize; display: flex; align-items: center; justify-content: center;
+  }
+  .big-knob-ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: conic-gradient(from 225deg, var(--cyan) 0deg, var(--magenta) var(--deg, 135deg), #1b243b var(--deg, 135deg), #1b243b 270deg, transparent 270deg);
+    padding: 8px;
+  }
+  .big-knob-cap {
+    position: relative; width: 132px; height: 132px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #24304d, #0b101d 75%);
+    border: 2px solid #2e3d63;
+    box-shadow: inset 0 2px 8px rgba(255,255,255,0.12), 0 8px 20px rgba(0,0,0,0.7);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+  .knob-pointer {
+    position: absolute; top: 10px; left: 50%; width: 4px; height: 22px;
+    background: var(--cyan); border-radius: 2px; box-shadow: 0 0 8px var(--cyan);
+    transform-origin: 50% 56px; transform: translateX(-50%) rotate(var(--rot, -135deg));
+  }
+  .knob-val { font-size: 18px; font-weight: 800; color: #fff; margin-top: 10px; }
+  .knob-sub { font-size: 10px; color: var(--cyan); letter-spacing: 1px; }
+  .param-row { margin-bottom: 9px; }
+  .param-head { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 3px; color: #cbd5e1; }
+  .param-head span.val { color: var(--cyan); font-family: monospace; }
+  input[type=range] {
+    width: 100%; accent-color: var(--cyan); cursor: pointer; height: 6px;
+    background: #1c263f; border-radius: 4px;
+  }
+  select {
+    background: #0a0f1c; color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 8px; font-size: 11px; width: 100%;
+  }
+  canvas#scope {
+    width: 100%; height: 175px; background: #060911;
+    border: 1px solid var(--border); border-radius: 8px; display: block;
+  }
+  .seq-grid {
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 8px;
+  }
+  .seq-step {
+    background: #0a0f1c; border: 1px solid var(--border); border-radius: 6px;
+    padding: 8px 2px; text-align: center; font-size: 10px; cursor: pointer;
+  }
+  .seq-step.on { background: rgba(0,240,255,0.18); border-color: var(--cyan); color: var(--cyan); }
+  .seq-step.playing { box-shadow: 0 0 12px var(--magenta); border-color: var(--magenta); }
+  .piano-wrap { padding: 0 12px 14px 12px; }
+  .piano {
+    position: relative; height: 96px; display: flex;
+    background: #070a12; border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+    touch-action: none;
+  }
+  .key-w {
+    flex: 1; background: linear-gradient(180deg, #e2e8f0, #cbd5e1);
+    border-right: 1px solid #64748b; position: relative; cursor: pointer;
+    display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px;
+    color: #334155; font-size: 10px; font-weight: 700;
+  }
+  .key-w.active { background: linear-gradient(180deg, var(--cyan), #0284c7); color: #fff; }
+  .key-b {
+    position: absolute; top: 0; width: 4.5%; height: 58%; z-index: 2;
+    background: linear-gradient(180deg, #1e293b, #090d16);
+    border: 1px solid #000; border-radius: 0 0 4px 4px; cursor: pointer;
+    display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px;
+    color: #94a3b8; font-size: 9px;
+  }
+  .key-b.active { background: linear-gradient(180deg, var(--magenta), #9d174d); color: #fff; }
+  .learn-active { outline: 2px dashed var(--amber) !important; }
+  .status-bar {
+    padding: 6px 16px; background: #070a12; border-top: 1px solid var(--border);
+    font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="studio">
+  <div class="topbar">
+    <div class="brand">SUPER INTELLIGENT <span>BRAAM</span> v16</div>
+    <div class="top-controls">
+      <select id="presetSel" style="width:155px">
+        <option value="imax">Preset: IMAX Infrasonic</option>
+        <option value="scifi">Preset: Sci-Fi Metal Tear</option>
+        <option value="orch">Preset: Hybrid Brass Sub</option>
+        <option value="abyss">Preset: 15Hz Abyss Drop</option>
+      </select>
+      <button class="btn" id="midiLearnBtn">MIDI Learn: OFF</button>
+      <button class="btn" id="exportWavBtn">Export 24-Bit WAV</button>
+      <div class="master-box">
+        <span style="font-size:11px;color:var(--muted);font-weight:700">MASTER</span>
+        <input type="range" id="masterVol" min="0" max="1.4" step="0.01" value="0.85" style="width:85px" data-cc="7">
+        <span id="masterDb" style="font-size:11px;font-family:monospace;color:var(--cyan);width:48px">-1.4 dB</span>
+        <div class="meter-wrap">
+          <div class="meter-bar"><div class="meter-fill" id="meterL"></div></div>
+          <div class="meter-bar"><div class="meter-fill" id="meterR"></div></div>
+        </div>
+        <div class="clip-led" id="clipLed" title="Click to reset clip">CLIP</div>
+      </div>
+      <button class="btn fire" id="fireBtn">FIRE BRAAM [SPACE]</button>
+    </div>
+  </div>
+
+  <div class="grid-main">
+    <!-- Left: Touch-Locked Cutoff & Filter -->
+    <div class="card">
+      <h3>Filter &amp; Touch Dial <span id="ccHud" style="color:var(--amber)">CC#74</span></h3>
+      <div class="knob-stage">
+        <div class="big-knob-wrap" id="cutoffKnob" data-cc="74">
+          <div class="big-knob-ring" id="knobRing"></div>
+          <div class="big-knob-cap">
+            <div class="knob-pointer" id="knobPointer"></div>
+            <div class="knob-val" id="cutoffDisp">420 Hz</div>
+            <div class="knob-sub">LPF CUTOFF</div>
+          </div>
+        </div>
+      </div>
+      <div class="param-row">
+        <div class="param-head"><span>Resonance (Q)</span><span class="val" id="resVal">4.2</span></div>
+        <input type="range" id="res" min="0.5" max="18" step="0.1" value="4.2" data-cc="71">
+      </div>
+      <div class="param-row">
+        <div class="param-head"><span>Filter Env Depth</span><span class="val" id="fEnvVal">2400 Hz</span></div>
+        <input type="range" id="fEnv" min="0" max="6000" step="10" value="2400" data-cc="75">
+      </div>
+      <div class="param-row">
+        <div class="param-head"><span>AI Spectral Target</span></div>
+        <select id="aiCurve">
+          <option value="imax">IMAX Sub (+4dB @ 32Hz)</option>
+          <option value="scifi">Sci-Fi Metal (+5dB @ 2.2kHz)</option>
+          <option value="orch">Hybrid Orch (+3dB @ 180Hz)</option>
+          <option value="bypass">Bypass (Flat)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Center: Visualizer + Sequencer -->
+    <div class="card">
+      <h3>Real-Time FFT &amp; Filter Curve <span style="color:var(--green)">ZERO-CRACKLE ENGINE</span></h3>
+      <canvas id="scope" width="600" height="175"></canvas>
+
+      <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <h3 style="margin:0">BPM Trailer Hit Sequencer</h3>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:11px;color:var(--muted)">BPM</span>
+          <input type="range" id="bpm" min="60" max="160" step="1" value="110" style="width:80px">
+          <span id="bpmVal" style="font-size:11px;font-family:monospace;color:var(--cyan)">110</span>
+          <button class="btn" id="seqToggle">PLAY SEQ</button>
+        </div>
+      </div>
+      <div class="seq-grid" id="seqGrid"></div>
+    </div>
+
+    <!-- Right: Sub Drop, Reese, Distortion & Zero-Crackle ADSR -->
+    <div class="card">
+      <h3>Synthesis &amp; Tail Envelope</h3>
+      <div class="param-row">
+        <div class="param-head"><span>Start Pitch</span><span class="val" id="startHzVal">65 Hz</span></div>
+        <input type="range" id="startHz" min="30" max="160" step="1" value="65" data-cc="1">
+      </div>
+      <div class="param-row">
+        <div class="param-head"><span>Infrasonic Target</span><span class="val" id="endHzVal">16 Hz</span></div>
+        <input type="range" id="endHz" min="12" max="45" step="0.5" value="16" data-cc="2">
+      </div>
+      <div class="param-row">
+        <div class="param-head"><span>Pitch Drop Time</span><span class="val" id="dropTimeVal">1.35 s</span></div>
+        <input type="range" id="dropTime" min="0.2" max="4.0" step="0.05" value="1.35" data-cc="3">
+      </div>
+      <div class="param-row">
+        <div class="param-head"><span>Reese / Brass Drive</span><span class="val" id="driveVal">48%</span></div>
+        <input type="range" id="drive" min="0" max="100" step="1" value="48" data-cc="4">
+      </div>
+      <div class="param-row">
+        <div class="param-head"><span>HPF Reverb Tail</span><span class="val" id="revVal">36%</span></div>
+        <input type="range" id="rev" min="0" max="100" step="1" value="36" data-cc="91">
+      </div>
+      <div class="param-row">
+        <div class="param-head"><span>Attack / Decay</span><span class="val" id="adVal">0.03s / 1.8s</span></div>
+        <div style="display:flex;gap:6px">
+          <input type="range" id="att" min="0.005" max="0.8" step="0.005" value="0.03">
+          <input type="range" id="dec" min="0.3" max="5.0" step="0.05" value="1.8">
+        </div>
+      </div>
+      <div class="param-row">
+        <div class="param-head"><span>Sustain / Zero-Click Release</span><span class="val" id="srVal">65% / 1.1s</span></div>
+        <div style="display:flex;gap:6px">
+          <input type="range" id="sus" min="0" max="1" step="0.01" value="0.65">
+          <input type="range" id="rel" min="0.15" max="4.5" step="0.05" value="1.1">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2-Octave Hold-Gated Piano & QWERTY -->
+  <div class="piano-wrap">
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:5px">
+      <span>HOLD-GATED KEYBOARD (QWERTY: A–L | OCTAVE: Z / X)</span>
+      <span id="octDisp" style="color:var(--cyan)">Octave: C1 (32.7 Hz)</span>
+    </div>
+    <div class="piano" id="piano"></div>
+  </div>
+
+  <div class="status-bar">
+    <span id="statusMsg">Ready. Touch-locked knob &amp; zero-crackle linear fade tail active.</span>
+    <span id="midiStatus">Web MIDI: Waiting...</span>
+  </div>
+</div>
+
+<script>
+(() => {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let ctx = null, masterGain = null, analyserL = null, analyserR = null, aiFilter = null, revConvolver = null;
+  let cutoffHz = 420, baseOctave = 1, midiLearn = false, learnTarget = null, clipped = false;
+  const ccMap = { 74: 'cutoff', 71: 'res', 75: 'fEnv', 7: 'masterVol', 1: 'startHz', 2: 'endHz', 3: 'dropTime', 4: 'drive', 91: 'rev' };
+  const activeNotes = new Map();
+  const seqSteps = [1, 0, 0, 1, 0, 0, 1, 0];
+  let seqTimer = null, seqIdx = 0;
+
+  const $ = id => document.getElementById(id);
+
+  function initAudio() {
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    ctx = new AudioCtx();
+    masterGain = ctx.createGain();
+    masterGain.gain.value = parseFloat($('masterVol').value);
+
+    // AI Spectral Target EQ
+    aiFilter = ctx.createBiquadFilter();
+    aiFilter.type = 'peaking';
+    applyAiCurve($('aiCurve').value);
+
+    // High-passed Algorithmic Reverb Impulse (eliminates sub-bass rumble/crackle)
+    revConvolver = ctx.createConvolver();
+    revConvolver.buffer = buildCleanImpulse(ctx, 2.4, 2.6);
+
+    const splitter = ctx.createChannelSplitter(2);
+    analyserL = ctx.createAnalyser(); analyserL.fftSize = 1024;
+    analyserR = ctx.createAnalyser(); analyserR.fftSize = 1024;
+
+    aiFilter.connect(masterGain);
+    masterGain.connect(splitter);
+    splitter.connect(analyserL, 0);
+    splitter.connect(analyserR, 1);
+    masterGain.connect(ctx.destination);
+    startVisualizer();
+  }
+
+  function buildCleanImpulse(ac, dur, decay) {
+    const len = Math.floor(ac.sampleRate * dur);
+    const buf = ac.createBuffer(2, len, ac.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = buf.getChannelData(ch);
+      let prev = 0;
+      for (let i = 0; i < len; i++) {
+        const t = i / len;
+        // Fade-in + smooth exponential decay to true zero
+        const env = Math.min(1, i / 400) * Math.pow(1 - t, decay);
+        const white = (Math.random() * 2 - 1);
+        // Simple 1-pole high-pass (~120Hz) so infrasonic sub doesn't muddy/crackle tail
+        const hp = white - prev;
+        prev = white * 0.97;
+        data[i] = hp * env * 0.45;
+      }
+    }
+    return buf;
+  }
+
+  function makeDistortionCurve(amount) {
+    const k = amount * 2.2, n = 2048, curve = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const x = (i * 2) / n - 1;
+      curve[i] = k === 0 ? x : ((3 + k) * x * 20 * (Math.PI / 180)) / (Math.PI + k * Math.abs(x));
+    }
+    return curve;
+  }
+
+  function applyAiCurve(mode) {
+    if (!aiFilter) return;
+    if (mode === 'imax') { aiFilter.frequency.value = 32; aiFilter.Q.value = 1.4; aiFilter.gain.value = 4.5; }
+    else if (mode === 'scifi') { aiFilter.frequency.value = 2200; aiFilter.Q.value = 1.8; aiFilter.gain.value = 5.0; }
+    else if (mode === 'orch') { aiFilter.frequency.value = 180; aiFilter.Q.value = 1.2; aiFilter.gain.value = 3.5; }
+    else { aiFilter.gain.value = 0; }
+  }
+
+  function triggerBraam(noteId = 'space', pitchRatio = 1.0, holdMode = false) {
+    initAudio();
+    if (activeNotes.has(noteId)) releaseBraam(noteId, true);
+
+    const now = ctx.currentTime;
+    const startHz = parseFloat($('startHz').value) * pitchRatio;
+    const endHz = parseFloat($('endHz').value) * Math.max(0.6, Math.min(1.5, pitchRatio));
+    const dropTime = parseFloat($('dropTime').value);
+    const att = parseFloat($('att').value);
+    const dec = parseFloat($('dec').value);
+    const sus = parseFloat($('sus').value);
+    const drive = parseFloat($('drive').value);
+    const revAmt = parseFloat($('rev').value) / 100;
+
+    // Sub Sine Oscillator
+    const subOsc = ctx.createOscillator();
+    subOsc.type = 'sine';
+    subOsc.frequency.setValueAtTime(startHz, now);
+    subOsc.frequency.exponentialRampToValueAtTime(Math.max(10, endHz), now + dropTime);
+
+    // Detuned Reese Saw Pair
+    const saw1 = ctx.createOscillator(); saw1.type = 'sawtooth';
+    const saw2 = ctx.createOscillator(); saw2.type = 'sawtooth';
+    saw1.frequency.setValueAtTime(startHz * 1.992, now);
+    saw2.frequency.setValueAtTime(startHz * 2.008, now);
+    saw1.frequency.exponentialRampToValueAtTime(Math.max(20, endHz * 1.992), now + dropTime);
+    saw2.frequency.exponentialRampToValueAtTime(Math.max(20, endHz * 2.008), now + dropTime);
+
+    const shaper = ctx.createWaveShaper();
+    shaper.curve = makeDistortionCurve(drive);
+    shaper.oversample = '2x';
+
+    const lpf = ctx.createBiquadFilter();
+    lpf.type = 'lowpass';
+    lpf.Q.value = parseFloat($('res').value);
+    const fEnv = parseFloat($('fEnv').value);
+    lpf.frequency.setValueAtTime(Math.min(18000, cutoffHz + fEnv), now);
+    lpf.frequency.exponentialRampToValueAtTime(Math.max(25, cutoffHz), now + dropTime * 0.9);
+
+    const subGain = ctx.createGain(); subGain.gain.value = 0.72;
+    const reeseGain = ctx.createGain(); reeseGain.gain.value = 0.34;
+
+    // Master Voice VCA with anti-click zero start
+    const vca = ctx.createGain();
+    vca.gain.setValueAtTime(0.0, now);
+    vca.gain.linearRampToValueAtTime(0.9, now + att);
+    vca.gain.setTargetAtTime(Math.max(0.001, sus * 0.85), now + att, dec * 0.35);
+
+    const dryGain = ctx.createGain(); dryGain.gain.value = 1.0 - revAmt * 0.35;
+    const wetGain = ctx.createGain(); wetGain.gain.value = revAmt * 0.65;
+
+    subOsc.connect(subGain);
+    saw1.connect(reeseGain); saw2.connect(reeseGain);
+    reeseGain.connect(shaper); shaper.connect(lpf);
+    subGain.connect(vca); lpf.connect(vca);
+
+    vca.connect(dryGain); dryGain.connect(aiFilter);
+    vca.connect(wetGain); wetGain.connect(revConvolver); revConvolver.connect(aiFilter);
+
+    subOsc.start(now); saw1.start(now); saw2.start(now);
+
+    const voice = { subOsc, saw1, saw2, vca, lpf, released: false };
+    activeNotes.set(noteId, voice);
+
+    if (!holdMode) {
+      const autoHold = Math.max(0.35, dropTime * 0.75);
+      setTimeout(() => releaseBraam(noteId), autoHold * 1000);
+    }
+  }
+
+  function releaseBraam(noteId, fast = false) {
+    const voice = activeNotes.get(noteId);
+    if (!voice || voice.released || !ctx) return;
+    voice.released = true;
+    activeNotes.delete(noteId);
+
+    const now = ctx.currentTime;
+    const rel = fast ? 0.04 : parseFloat($('rel').value);
+    const fadeTail = 0.035; // 35ms true-zero linear ramp prevents DC step crackle
+
+    voice.vca.gain.cancelScheduledValues(now);
+    voice.vca.gain.setValueAtTime(Math.max(0.0001, voice.vca.gain.value), now);
+    voice.vca.gain.exponentialRampToValueAtTime(0.0008, now + rel);
+    voice.vca.gain.linearRampToValueAtTime(0.0, now + rel + fadeTail);
+
+    const stopAt = now + rel + fadeTail + 0.03;
+    try {
+      voice.subOsc.stop(stopAt);
+      voice.saw1.stop(stopAt);
+      voice.saw2.stop(stopAt);
+    } catch (_) {}
+  }
+
+  // iPhone Touch-Locked Rotary Knob Handler
+  const knob = $('cutoffKnob');
+  let draggingKnob = false, startY = 0, startCutoff = 420;
+
+  function updateKnobUI(hz) {
+    cutoffHz = Math.max(25, Math.min(12000, hz));
+    const norm = Math.log(cutoffHz / 25) / Math.log(12000 / 25);
+    const deg = norm * 270;
+    const rot = -135 + deg;
+    $('knobRing').style.setProperty('--deg', deg.toFixed(1) + 'deg');
+    $('knobPointer').style.setProperty('--rot', rot.toFixed(1) + 'deg');
+    $('cutoffDisp').textContent = cutoffHz >= 1000 ? (cutoffHz / 1000).toFixed(2) + ' kHz' : Math.round(cutoffHz) + ' Hz';
+    activeNotes.forEach(v => { if (ctx) v.lpf.frequency.setTargetAtTime(cutoffHz, ctx.currentTime, 0.015); });
+  }
+
+  knob.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    if (midiLearn) { learnTarget = 'cutoff'; $('statusMsg').textContent = 'Move a MIDI CC to bind Cutoff...'; return; }
+    draggingKnob = true;
+    startY = e.clientY;
+    startCutoff = cutoffHz;
+    knob.setPointerCapture(e.pointerId);
+  });
+  knob.addEventListener('pointermove', e => {
+    if (!draggingKnob) return;
+    e.preventDefault();
+    const dy = startY - e.clientY;
+    const normStart = Math.log(startCutoff / 25) / Math.log(12000 / 25);
+    const nextNorm = Math.max(0, Math.min(1, normStart + dy / 180));
+    updateKnobUI(25 * Math.pow(12000 / 25, nextNorm));
+  });
+  const endKnobDrag = e => {
+    if (draggingKnob) {
+      draggingKnob = false;
+      try { knob.releasePointerCapture(e.pointerId); } catch (_) {}
+    }
+  };
+  knob.addEventListener('pointerup', endKnobDrag);
+  knob.addEventListener('pointercancel', endKnobDrag);
+  knob.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+
+  // Focus-safe sliders
+  document.querySelectorAll('input[type=range], select').forEach(el => {
+    el.addEventListener('change', () => el.blur());
+    el.addEventListener('pointerup', () => el.blur());
+    el.addEventListener('pointerdown', () => {
+      if (midiLearn && el.dataset.cc) {
+        learnTarget = el.id;
+        $('statusMsg').textContent = 'Move a MIDI CC to bind ' + el.id + '...';
+      }
+    });
+  });
+
+  function syncLabels() {
+    const mv = parseFloat($('masterVol').value);
+    $('masterDb').textContent = mv <= 0.001 ? '-∞ dB' : (20 * Math.log10(mv)).toFixed(1) + ' dB';
+    if (masterGain && ctx) masterGain.gain.setTargetAtTime(mv, ctx.currentTime, 0.015);
+
+    $('resVal').textContent = parseFloat($('res').value).toFixed(1);
+    $('fEnvVal').textContent = $('fEnv').value + ' Hz';
+    $('startHzVal').textContent = $('startHz').value + ' Hz';
+    $('endHzVal').textContent = $('endHz').value + ' Hz';
+    $('dropTimeVal').textContent = parseFloat($('dropTime').value).toFixed(2) + ' s';
+    $('driveVal').textContent = $('drive').value + '%';
+    $('revVal').textContent = $('rev').value + '%';
+    $('adVal').textContent = parseFloat($('att').value).toFixed(2) + 's / ' + parseFloat($('dec').value).toFixed(1) + 's';
+    $('srVal').textContent = Math.round(parseFloat($('sus').value) * 100) + '% / ' + parseFloat($('rel').value).toFixed(1) + 's';
+    $('bpmVal').textContent = $('bpm').value;
+  }
+  ['masterVol','res','fEnv','startHz','endHz','dropTime','drive','rev','att','dec','sus','rel','bpm'].forEach(id => {
+    $(id).addEventListener('input', syncLabels);
+  });
+  $('aiCurve').addEventListener('change', e => applyAiCurve(e.target.value));
+  $('clipLed').addEventListener('click', () => { clipped = false; $('clipLed').classList.remove('clipped'); });
+  $('fireBtn').addEventListener('pointerdown', e => { e.preventDefault(); triggerBraam('btn', 1.0, true); });
+  $('fireBtn').addEventListener('pointerup', () => releaseBraam('btn'));
+  $('fireBtn').addEventListener('pointerleave', () => releaseBraam('btn'));
+
+  // Presets
+  const presets = {
+    imax: { cutoff: 420, res: 4.2, fEnv: 2400, startHz: 65, endHz: 16, dropTime: 1.35, drive: 48, rev: 36, ai: 'imax' },
+    scifi: { cutoff: 1150, res: 8.5, fEnv: 4200, startHz: 95, endHz: 22, dropTime: 1.8, drive: 82, rev: 52, ai: 'scifi' },
+    orch: { cutoff: 680, res: 2.8, fEnv: 1900, startHz: 82, endHz: 28, dropTime: 0.95, drive: 34, rev: 44, ai: 'orch' },
+    abyss: { cutoff: 210, res: 5.5, fEnv: 1400, startHz: 52, endHz: 14, dropTime: 2.4, drive: 55, rev: 28, ai: 'imax' }
+  };
+  $('presetSel').addEventListener('change', e => {
+    const p = presets[e.target.value];
+    if (!p) return;
+    updateKnobUI(p.cutoff);
+    $('res').value = p.res; $('fEnv').value = p.fEnv;
+    $('startHz').value = p.startHz; $('endHz').value = p.endHz;
+    $('dropTime').value = p.dropTime; $('drive').value = p.drive;
+    $('rev').value = p.rev; $('aiCurve').value = p.ai;
+    applyAiCurve(p.ai); syncLabels();
+  });
+
+  // 8-Step BPM Sequencer
+  const seqGrid = $('seqGrid');
+  seqSteps.forEach((on, idx) => {
+    const div = document.createElement('div');
+    div.className = 'seq-step' + (on ? ' on' : '');
+    div.textContent = 'STEP ' + (idx + 1);
+    div.addEventListener('click', () => {
+      seqSteps[idx] = seqSteps[idx] ? 0 : 1;
+      div.classList.toggle('on', !!seqSteps[idx]);
+    });
+    seqGrid.appendChild(div);
+  });
+
+  $('seqToggle').addEventListener('click', () => {
+    if (seqTimer) {
+      clearInterval(seqTimer); seqTimer = null;
+      $('seqToggle').textContent = 'PLAY SEQ'; $('seqToggle').classList.remove('active');
+      document.querySelectorAll('.seq-step').forEach(s => s.classList.remove('playing'));
+      return;
+    }
+    initAudio();
+    seqIdx = 0;
+    $('seqToggle').textContent = 'STOP SEQ'; $('seqToggle').classList.add('active');
+    const tick = () => {
+      const steps = document.querySelectorAll('.seq-step');
+      steps.forEach((s, i) => s.classList.toggle('playing', i === seqIdx));
+      if (seqSteps[seqIdx]) triggerBraam('seq', 1.0, false);
+      seqIdx = (seqIdx + 1) % 8;
+    };
+    tick();
+    seqTimer = setInterval(tick, (60 / parseFloat($('bpm').value)) * 500);
+  });
+
+  // 2-Octave Hold-Gated Piano & QWERTY
+  const notes = [
+    { n: 'C', semi: 0, black: false, k: 'a' }, { n: 'C#', semi: 1, black: true, k: 'w', pos: 5.2 },
+    { n: 'D', semi: 2, black: false, k: 's' }, { n: 'D#', semi: 3, black: true, k: 'e', pos: 12.4 },
+    { n: 'E', semi: 4, black: false, k: 'd' },
+    { n: 'F', semi: 5, black: false, k: 'f' }, { n: 'F#', semi: 6, black: true, k: 't', pos: 26.6 },
+    { n: 'G', semi: 7, black: false, k: 'g' }, { n: 'G#', semi: 8, black: true, k: 'y', pos: 33.8 },
+    { n: 'A', semi: 9, black: false, k: 'h' }, { n: 'A#', semi: 10, black: true, k: 'u', pos: 41.0 },
+    { n: 'B', semi: 11, black: false, k: 'j' },
+    { n: 'C2', semi: 12, black: false, k: 'k' }, { n: 'C#2', semi: 13, black: true, k: 'o', pos: 55.2 },
+    { n: 'D2', semi: 14, black: false, k: 'l' }, { n: 'D#2', semi: 15, black: true, k: 'p', pos: 62.4 },
+    { n: 'E2', semi: 16, black: false, k: ';' }, { n: 'F2', semi: 17, black: false, k: '' },
+    { n: 'F#2', semi: 18, black: true, k: '', pos: 76.6 }, { n: 'G2', semi: 19, black: false, k: '' },
+    { n: 'G#2', semi: 20, black: true, k: '', pos: 83.8 }, { n: 'A2', semi: 21, black: false, k: '' },
+    { n: 'A#2', semi: 22, black: true, k: '', pos: 91.0 }, { n: 'B2', semi: 23, black: false, k: '' }
+  ];
+  const piano = $('piano');
+  const keyMap = {};
+  notes.forEach(nt => {
+    const el = document.createElement('div');
+    el.className = nt.black ? 'key-b' : 'key-w';
+    if (nt.black) el.style.left = nt.pos + '%';
+    el.textContent = nt.k ? nt.k.toUpperCase() : nt.n;
+    const id = 'note_' + nt.semi;
+    const ratio = Math.pow(2, (nt.semi + (baseOctave - 1) * 12) / 12);
+    const down = e => {
+      e.preventDefault();
+      el.classList.add('active');
+      const r = Math.pow(2, (nt.semi + (baseOctave - 1) * 12) / 12);
+      triggerBraam(id, r, true);
+    };
+    const up = () => { el.classList.remove('active'); releaseBraam(id); };
+    el.addEventListener('pointerdown', down);
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointerleave', up);
+    el.addEventListener('pointercancel', up);
+    piano.appendChild(el);
+    if (nt.k) keyMap[nt.k] = { nt, el, id };
+  });
+
+  window.addEventListener('keydown', e => {
+    if (e.repeat) return;
+    const k = e.key.toLowerCase();
+    if (k === ' ') { e.preventDefault(); triggerBraam('space', 1.0, true); $('fireBtn').classList.add('active'); return; }
+    if (k === 'z') { baseOctave = Math.max(0, baseOctave - 1); $('octDisp').textContent = 'Octave: C' + baseOctave; return; }
+    if (k === 'x') { baseOctave = Math.min(3, baseOctave + 1); $('octDisp').textContent = 'Octave: C' + baseOctave; return; }
+    if (keyMap[k]) {
+      e.preventDefault();
+      const { nt, el, id } = keyMap[k];
+      el.classList.add('active');
+      const r = Math.pow(2, (nt.semi + (baseOctave - 1) * 12) / 12);
+      triggerBraam(id, r, true);
+    }
+  });
+  window.addEventListener('keyup', e => {
+    const k = e.key.toLowerCase();
+    if (k === ' ') { releaseBraam('space'); $('fireBtn').classList.remove('active'); return; }
+    if (keyMap[k]) {
+      const { el, id } = keyMap[k];
+      el.classList.remove('active');
+      releaseBraam(id);
+    }
+  });
+
+  // Multi-CC MIDI Learn & Web MIDI
+  $('midiLearnBtn').addEventListener('click', () => {
+    midiLearn = !midiLearn;
+    $('midiLearnBtn').textContent = 'MIDI Learn: ' + (midiLearn ? 'ON (Click Control)' : 'OFF');
+    $('midiLearnBtn').classList.toggle('active', midiLearn);
+  });
+
+  if (navigator.requestMIDIAccess) {
+    navigator.requestMIDIAccess().then(midi => {
+      $('midiStatus').textContent = 'Web MIDI: Connected (' + midi.inputs.size + ' inputs)';
+      midi.inputs.forEach(input => {
+        input.onmidimessage = msg => {
+          const [st, d1, d2] = msg.data;
+          const cmd = st & 0xf0;
+          if (cmd === 0x90 && d2 > 0) {
+            const ratio = Math.pow(2, (d1 - 36) / 12);
+            triggerBraam('midi_' + d1, ratio, true);
+          } else if (cmd === 0x80 || (cmd === 0x90 && d2 === 0)) {
+            releaseBraam('midi_' + d1);
+          } else if (cmd === 0xb0) {
+            $('ccHud').textContent = 'CC#' + d1 + ':' + d2;
+            if (midiLearn && learnTarget) {
+              ccMap[d1] = learnTarget;
+              midiLearn = false; learnTarget = null;
+              $('midiLearnBtn').textContent = 'MIDI Learn: OFF';
+              $('midiLearnBtn').classList.remove('active');
+              $('statusMsg').textContent = 'Mapped CC#' + d1 + '!';
+            }
+            const target = ccMap[d1];
+            const norm = d2 / 127;
+            if (target === 'cutoff') updateKnobUI(25 * Math.pow(12000 / 25, norm));
+            else if (target && $(target)) {
+              const el = $(target);
+              el.value = parseFloat(el.min) + norm * (parseFloat(el.max) - parseFloat(el.min));
+              syncLabels();
+            }
+          }
+        };
+      });
+    }).catch(() => { $('midiStatus').textContent = 'Web MIDI: Unavailable'; });
+  }
+
+  // Real-time FFT & Stereo Peak Meter
+  function startVisualizer() {
+    const canvas = $('scope');
+    const c = canvas.getContext('2d');
+    const freqData = new Uint8Array(analyserL.frequencyBinCount);
+    const timeL = new Float32Array(analyserL.fftSize);
+    const timeR = new Float32Array(analyserR.fftSize);
+
+    function draw() {
+      requestAnimationFrame(draw);
+      analyserL.getByteFrequencyData(freqData);
+      analyserL.getFloatTimeDomainData(timeL);
+      analyserR.getFloatTimeDomainData(timeR);
+
+      let peakL = 0, peakR = 0;
+      for (let i = 0; i < timeL.length; i++) {
+        const al = Math.abs(timeL[i]), ar = Math.abs(timeR[i]);
+        if (al > peakL) peakL = al;
+        if (ar > peakR) peakR = ar;
+      }
+      $('meterL').style.width = Math.min(100, peakL * 100) + '%';
+      $('meterR').style.width = Math.min(100, peakR * 100) + '%';
+      if ((peakL >= 0.99 || peakR >= 0.99) && !clipped) {
+        clipped = true; $('clipLed').classList.add('clipped');
+      }
+
+      c.fillStyle = '#060911';
+      c.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Spectrum bars
+      const barW = canvas.width / 96;
+      for (let i = 0; i < 96; i++) {
+        const v = freqData[i] / 255;
+        const h = v * (canvas.height - 16);
+        c.fillStyle = i < 16 ? '#ff2a85' : '#00f0ff';
+        c.fillRect(i * barW + 1, canvas.height - h, barW - 2, h);
+      }
+
+      // Filter cutoff indicator line
+      const normCut = Math.log(cutoffHz / 25) / Math.log(12000 / 25);
+      const cutX = normCut * canvas.width;
+      c.strokeStyle = '#ffb800'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(cutX, 0); c.lineTo(cutX, canvas.height); c.stroke();
+    }
+    draw();
+  }
+
+  // Offline 24-Bit Stereo WAV Export
+  $('exportWavBtn').addEventListener('click', async () => {
+    const sr = 48000;
+    const dropTime = parseFloat($('dropTime').value);
+    const rel = parseFloat($('rel').value);
+    const totalDur = Math.max(2.5, dropTime + rel + 0.5);
+    const offCtx = new OfflineAudioContext(2, Math.ceil(sr * totalDur), sr);
+
+    const mGain = offCtx.createGain();
+    mGain.gain.value = parseFloat($('masterVol').value);
+    mGain.connect(offCtx.destination);
+
+    const startHz = parseFloat($('startHz').value);
+    const endHz = parseFloat($('endHz').value);
+    const sub = offCtx.createOscillator(); sub.type = 'sine';
+    sub.frequency.setValueAtTime(startHz, 0);
+    sub.frequency.exponentialRampToValueAtTime(Math.max(10, endHz), dropTime);
+
+    const saw1 = offCtx.createOscillator(); saw1.type = 'sawtooth';
+    const saw2 = offCtx.createOscillator(); saw2.type = 'sawtooth';
+    saw1.frequency.setValueAtTime(startHz * 1.992, 0);
+    saw2.frequency.setValueAtTime(startHz * 2.008, 0);
+    saw1.frequency.exponentialRampToValueAtTime(Math.max(20, endHz * 1.992), dropTime);
+    saw2.frequency.exponentialRampToValueAtTime(Math.max(20, endHz * 2.008), dropTime);
+
+    const shaper = offCtx.createWaveShaper();
+    shaper.curve = makeDistortionCurve(parseFloat($('drive').value));
+
+    const lpf = offCtx.createBiquadFilter();
+    lpf.type = 'lowpass'; lpf.Q.value = parseFloat($('res').value);
+    lpf.frequency.setValueAtTime(Math.min(18000, cutoffHz + parseFloat($('fEnv').value)), 0);
+    lpf.frequency.exponentialRampToValueAtTime(Math.max(25, cutoffHz), dropTime * 0.9);
+
+    const vca = offCtx.createGain();
+    const att = parseFloat($('att').value);
+    vca.gain.setValueAtTime(0, 0);
+    vca.gain.linearRampToValueAtTime(0.9, att);
+    vca.gain.exponentialRampToValueAtTime(0.0008, dropTime + rel);
+    vca.gain.linearRampToValueAtTime(0.0, dropTime + rel + 0.035);
+
+    const subG = offCtx.createGain(); subG.gain.value = 0.72;
+    const rG = offCtx.createGain(); rG.gain.value = 0.34;
+    sub.connect(subG); subG.connect(vca);
+    saw1.connect(rG); saw2.connect(rG); rG.connect(shaper); shaper.connect(lpf); lpf.connect(vca);
+    vca.connect(mGain);
+
+    sub.start(0); saw1.start(0); saw2.start(0);
+    const rendered = await offCtx.startRendering();
+    const wavBlob = encodeWav24(rendered);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(wavBlob);
+    a.download = 'super-intelligent-braam-v16-24bit.wav';
+    a.click();
+    $('statusMsg').textContent = 'Exported 24-bit 48kHz WAV!';
+  });
+
+  function encodeWav24(buffer) {
+    const numCh = buffer.numberOfChannels, len = buffer.length, sr = buffer.sampleRate;
+    const dataBytes = len * numCh * 3;
+    const out = new ArrayBuffer(44 + dataBytes);
+    const view = new DataView(out);
+    const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+    writeStr(0, 'RIFF'); view.setUint32(4, 36 + dataBytes, true); writeStr(8, 'WAVE');
+    writeStr(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+    view.setUint16(22, numCh, true); view.setUint32(24, sr, true);
+    view.setUint32(28, sr * numCh * 3, true); view.setUint16(32, numCh * 3, true);
+    view.setUint16(34, 24, true); writeStr(36, 'data'); view.setUint32(40, dataBytes, true);
+    let offset = 44;
+    const chs = [buffer.getChannelData(0), buffer.getChannelData(1)];
+    for (let i = 0; i < len; i++) {
+      for (let ch = 0; ch < numCh; ch++) {
+        let s = Math.max(-1, Math.min(1, chs[ch][i]));
+        let val = s < 0 ? s * 0x800000 : s * 0x7fffff;
+        val = Math.round(val);
+        view.setUint8(offset++, val & 0xff);
+        view.setUint8(offset++, (val >> 8) & 0xff);
+        view.setUint8(offset++, (val >> 16) & 0xff);
+      }
+    }
+    return new Blob([out], { type: 'audio/wav' });
+  }
+
+  updateKnobUI(420);
+  syncLabels();
+})();
+</script>
+</body>
+</html>
