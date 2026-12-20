@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SUPER INTELLIGENT BRAAM — v21 Master Workstation</title>
+<title>SUPER INTELLIGENT BRAAM — v22 Master Workstation</title>
 <style>
   :root {
     --bg: #07090e;
@@ -177,7 +177,7 @@
   <div class="topbar">
     <div class="brand">
       <h1>Super Intelligent Braam</h1>
-      <span>v21 Master · Smooth Non-Stepping Release</span>
+      <span>v22 Master · Click-Free Tails</span>
     </div>
     <div class="actions">
       <div class="master-strip" title="Master Output Volume (-60 dB to +2.9 dB)">
@@ -479,7 +479,20 @@ const PRESETS = {
   abyss:   { name:'Reactor Abyss Drone',    startF:68,  endF:12, sweepT:5.20, brass:0.58, subOctave:0.65, drive:0.48, metal:0.28, formant:0.42, resQ:12.5,cutoffNorm:0.29, filtType:'lowpass', att:0.35, dec:3.20, sus:0.74, rel:4.50, envFilt:1100, ppMix:0.52, shim:-12,shimMix:0.48, rev:0.88, aiAmt:0.78 },
   imax:     { name:'IMAX Infrasonic',         startF:65,  endF:16, sweepT:1.35, brass:0.72, subOctave:0.65, drive:0.48, metal:0.42, formant:0.50, resQ:4.2,  cutoffNorm:0.34, filtType:'lowpass', att:0.03,  dec:1.80, sus:0.65, rel:1.10, envFilt:2400, ppMix:0.20, shim:0,   shimMix:0.15, rev:0.36, aiAmt:0.85 },
   scifi:    { name:'Sci-Fi Metal Tear',       startF:95,  endF:22, sweepT:1.80, brass:0.95, subOctave:0.40, drive:0.82, metal:0.90, formant:0.88, resQ:8.5,  cutoffNorm:0.54, filtType:'lowpass', att:0.015, dec:1.60, sus:0.58, rel:1.40, envFilt:3600, ppMix:0.34, shim:12,  shimMix:0.45, rev:0.52, aiAmt:0.78 },
-  orch:     { name:'Hybrid Brass Sub',        startF:82,  endF:28, sweepT:0.95, brass:0.90, subOctave:0.50, drive:0.34, metal:0.35, formant:0.75, resQ:2.8,  cutoffNorm:0.42, filtType:'lowpass', att:0.04,  dec:1.30, sus:0.70, rel:1.25, envFilt:1900, ppMix:0.24, shim:0,   shimMix:0.20, rev:0.44, aiAmt:0.72 }
+  orch:     { name:'Hybrid Brass Sub',        startF:82,  endF:28, sweepT:0.95, brass:0.90, subOctave:0.50, drive:0.34, metal:0.35, formant:0.75, resQ:2.8,  cutoffNorm:0.42, filtType:'lowpass', att:0.04,  dec:1.30, sus:0.70, rel:1.25, envFilt:1900, ppMix:0.24, shim:0,   shimMix:0.20, rev:0.44, aiAmt:0.72 },
+  colossus: { name:'Colossus Slow Rise',      startF:60,  endF:20, sweepT:3.80, brass:0.85, subOctave:0.55, drive:0.55, metal:0.30, formant:0.70, resQ:5.5,  cutoffNorm:0.38, filtType:'lowpass', att:0.90,  dec:2.40, sus:0.78, rel:3.20, envFilt:2600, ppMix:0.26, shim:0,   shimMix:0.25, rev:0.70, aiAmt:0.74 },
+  granite:  { name:'Granite Hit',             startF:130, endF:30, sweepT:0.38, brass:0.70, subOctave:0.60, drive:0.72, metal:0.80, formant:0.40, resQ:3.5,  cutoffNorm:0.50, filtType:'lowpass', att:0.004, dec:0.55, sus:0.20, rel:0.60, envFilt:2800, ppMix:0.14, shim:0,   shimMix:0.10, rev:0.30, aiAmt:0.80 },
+  siren:    { name:'Siren Cyber Drop',        startF:240, endF:26, sweepT:2.80, brass:0.60, subOctave:0.35, drive:0.58, metal:0.62, formant:0.78, resQ:14.0, cutoffNorm:0.62, filtType:'lowpass', att:0.010, dec:2.00, sus:0.40, rel:2.20, envFilt:3400, ppMix:0.46, shim:12,  shimMix:0.52, rev:0.58, aiAmt:0.66 },
+  glacier:  { name:'Glacier Pad Braam',       startF:88,  endF:18, sweepT:4.60, brass:0.40, subOctave:0.45, drive:0.30, metal:0.18, formant:0.35, resQ:7.0,  cutoffNorm:0.46, filtType:'lowpass', att:1.20,  dec:3.00, sus:0.80, rel:4.80, envFilt:1500, ppMix:0.50, shim:12,  shimMix:0.72, rev:0.90, aiAmt:0.70 },
+  warship:  { name:'Warship Horn',            startF:70,  endF:34, sweepT:1.10, brass:1.00, subOctave:0.30, drive:0.66, metal:0.40, formant:1.00, resQ:10.5, cutoffNorm:0.40, filtType:'bandpass',att:0.12,  dec:1.20, sus:0.82, rel:1.60, envFilt:1700, ppMix:0.20, shim:0,   shimMix:0.12, rev:0.55, aiAmt:0.76 },
+  dread:    { name:'Dread Pulse Low',         startF:56,  endF:12, sweepT:4.20, brass:0.35, subOctave:0.85, drive:0.40, metal:0.15, formant:0.20, resQ:3.0,  cutoffNorm:0.22, filtType:'lowpass', att:0.06,  dec:3.60, sus:0.60, rel:3.80, envFilt:700,  ppMix:0.40, shim:-12,shimMix:0.34, rev:0.80, aiAmt:0.85 },
+  cathedral:{ name:'Cathedral Sub Boom',      startF:100, endF:16, sweepT:2.40, brass:0.50, subOctave:0.70, drive:0.45, metal:0.35, formant:0.45, resQ:6.0,  cutoffNorm:0.30, filtType:'lowpass', att:0.020, dec:2.80, sus:0.44, rel:5.00, envFilt:1300, ppMix:0.34, shim:12,  shimMix:0.40, rev:0.95, aiAmt:0.72 },
+  neon:     { name:'Neon Overdrive',          startF:180, endF:24, sweepT:1.20, brass:0.92, subOctave:0.28, drive:0.95, metal:0.72, formant:0.65, resQ:12.0, cutoffNorm:0.66, filtType:'lowpass', att:0.008, dec:1.10, sus:0.55, rel:1.00, envFilt:3800, ppMix:0.38, shim:12,  shimMix:0.50, rev:0.42, aiAmt:0.60 },
+  void:     { name:'Void Whisper',            startF:76,  endF:14, sweepT:5.60, brass:0.25, subOctave:0.50, drive:0.22, metal:0.10, formant:0.55, resQ:16.0, cutoffNorm:0.52, filtType:'bandpass',att:1.60,  dec:4.00, sus:0.55, rel:5.50, envFilt:1200, ppMix:0.58, shim:12,  shimMix:0.60, rev:0.92, aiAmt:0.64 },
+  leviathan:{ name:'Leviathan Rumble',        startF:48,  endF:11, sweepT:5.80, brass:0.55, subOctave:0.90, drive:0.62, metal:0.25, formant:0.30, resQ:4.0,  cutoffNorm:0.26, filtType:'lowpass', att:0.30,  dec:4.50, sus:0.70, rel:5.60, envFilt:900,  ppMix:0.30, shim:-12,shimMix:0.30, rev:0.75, aiAmt:0.88 },
+  slam:     { name:'Trailer Slam',            startF:150, endF:26, sweepT:0.60, brass:0.88, subOctave:0.55, drive:0.78, metal:0.88, formant:0.58, resQ:5.0,  cutoffNorm:0.56, filtType:'lowpass', att:0.003, dec:0.80, sus:0.30, rel:0.90, envFilt:3200, ppMix:0.22, shim:0,   shimMix:0.18, rev:0.48, aiAmt:0.82 },
+  choir:    { name:'Hollow Choir Brass',      startF:84,  endF:30, sweepT:1.60, brass:0.75, subOctave:0.25, drive:0.28, metal:0.12, formant:0.95, resQ:8.0,  cutoffNorm:0.45, filtType:'bandpass',att:0.45,  dec:1.80, sus:0.72, rel:2.60, envFilt:2000, ppMix:0.32, shim:12,  shimMix:0.55, rev:0.82, aiAmt:0.68 },
+  anvil:    { name:'Anvil Cascade',           startF:200, endF:20, sweepT:2.00, brass:0.55, subOctave:0.40, drive:0.70, metal:1.00, formant:0.50, resQ:9.0,  cutoffNorm:0.60, filtType:'highpass',att:0.005, dec:1.50, sus:0.35, rel:1.80, envFilt:2200, ppMix:0.48, shim:12,  shimMix:0.36, rev:0.62, aiAmt:0.58 }
 };
 
 const MOD_SOURCES = ['LFO 1','LFO 2','ADSR Env','Mod Wheel','Velocity','Pitch Wheel'];
@@ -822,7 +835,11 @@ function scheduleVoice(ac, mIn, fA, fB, fx, l1Node, l2Node, baseFreq, vel, isOff
   const fmtG = ac.createGain(); fmtG.gain.value = effFmt*0.85;
 
   const oscs=[], pans=[], lConns=[];
-  const wireLfo=(ln, param, d)=>{ if(!ln||Math.abs(d)<0.001) return; const g=ac.createGain(); g.gain.value=d; ln.connect(g); g.connect(param); lConns.push([ln,g]); };
+  const wireLfo=(ln, param, d)=>{ if(!ln||Math.abs(d)<0.001) return; const g=ac.createGain(); g.gain.setValueAtTime(d, now);
+    // v22 fix: fade this voice's LFO depth to 0 across the release, so removing it from the SHARED master filter/Q
+    // at cleanup is not an instant jump in cutoff (that jump clicked on the delay/reverb tail).
+    g.gain.setValueAtTime(d, relStart); g.gain.linearRampToValueAtTime(0, fadeEnd + 0.2);
+    ln.connect(g); g.connect(param); lConns.push([ln,g]); };
   stack.forEach((det,idx)=>{
     const dm=1+det*P('vParam')*0.018;
     const sub=ac.createOscillator(); sub.type='sine';
@@ -865,6 +882,9 @@ function scheduleVoice(ac, mIn, fA, fB, fx, l1Node, l2Node, baseFreq, vel, isOff
   shG.gain.setValueAtTime(0.0001, now);
   shG.gain.linearRampToValueAtTime(shVol, now+Math.max(0.03, P('att')));
   shG.gain.setTargetAtTime(0.000001, relStart, Math.max(0.08, relDur * 0.3));
+  // v22 fix: the shimmer oscillators bypass env/declick and used to be stopped while still ~3% audible,
+  // dumping a step into the reverb. Force the shimmer fully to silence well before the oscillators stop.
+  shG.gain.setTargetAtTime(0, Math.max(relStart + 0.02, fadeEnd - 0.25), 0.045);
   shA.connect(shF); shB.connect(shF); shF.connect(shG); shG.connect(conv);
   shA.start(now); shB.start(now); shA.stop(now+tot+0.25); shB.stop(now+tot+0.25); oscs.push(shA,shB);
 
@@ -874,12 +894,26 @@ function scheduleVoice(ac, mIn, fA, fB, fx, l1Node, l2Node, baseFreq, vel, isOff
     const o2=ac.createOscillator(); o2.type=S('lfo2Wave'); o2.frequency.value=P('lfo2'); o2.start(now); o2.stop(now+tot+0.15);
     l1Node=o1; l2Node=o2; temp=[o1,o2];
   }
+  // v22 fix: the LFO is ADDED to the master filter's cutoff in Hz. When the cutoff has decayed to a low value
+  // (low knob setting, or the filter envelope settling), the LFO swing dropped the cutoff to <= 0 Hz, where a
+  // Web Audio biquad outputs silence -> the whole mix (including the delay/reverb tails) gets chopped = clicks.
+  // Cap the total LFO depth so the cutoff / Q can never be driven to zero. Patches that were already safe are untouched.
+  let cutSum=0, qSum=0;
+  modSlots.forEach(s => {
+    const si=+s.sSel.value, di=+s.dSel.value, a=Math.abs(+s.amt.value);
+    if(si>1||a<0.005) return;
+    if(di===0) cutSum+=a*950; else if(di===1) qSum+=a*6;
+  });
+  const baseCut=Math.max(24, cutoffHz+mw*420);
+  const cutScale = cutSum>0 ? Math.min(1, (0.72*baseCut)/cutSum) : 1;
+  const baseQ=Math.max(0.5, (fType==='lowpass'||fType==='highpass') ? effQ*0.45 : effQ);
+  const qScale = qSum>0 ? Math.min(1, (0.8*baseQ)/qSum) : 1;
   modSlots.forEach(s => {
     const si=+s.sSel.value, di=+s.dSel.value, a=+s.amt.value;
     if(si>1||Math.abs(a)<0.005) return;
     const ln = si===0?l1Node:l2Node;
-    if(di===0){ wireLfo(ln,fA.frequency,a*950); if(fType==='lowpass'||fType==='highpass') wireLfo(ln,fB.frequency,a*950); }
-    else if(di===1) wireLfo(ln,fA.Q,a*6);
+    if(di===0){ wireLfo(ln,fA.frequency,a*950*cutScale); if(fType==='lowpass'||fType==='highpass') wireLfo(ln,fB.frequency,a*950*cutScale); }
+    else if(di===1) wireLfo(ln,fA.Q,a*6*qScale);
     else if(di===2){ wireLfo(ln,f1.frequency,a*260); wireLfo(ln,f2.frequency,a*480); }
     else if(di===3) oscs.forEach(o=>wireLfo(ln,o.detune,a*220));
     else if(di===4) wireLfo(ln,preG.gain,a*0.85);
