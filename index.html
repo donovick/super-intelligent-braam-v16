@@ -177,7 +177,7 @@
   <div class="topbar">
     <div class="brand">
       <h1>Super Intelligent Braam</h1>
-      <span>v19 Master · Shimmer & Timestamp Click Fix</span>
+      <span>v20 Master · Deterministic Zero-Fade Tail</span>
     </div>
     <div class="actions">
       <div class="master-strip" title="Master Output Volume (-60 dB to +2.9 dB)">
@@ -789,16 +789,23 @@ function scheduleVoice(ac, mIn, fA, fB, fx, l1Node, l2Node, baseFreq, vel, isOff
   const stack = mode==='unison' ? [-1.5,-0.5,0.5,1.5] : [0];
   const env = ac.createGain(), declick = ac.createGain(), pk = (P('limit')*vel)/Math.sqrt(stack.length);
   declick.gain.setValueAtTime(1.0, now);
-  const relDur = Math.max(0.08, P('rel'));
+  const relDur = Math.max(0.12, P('rel'));
   const relStart = now + Math.max(P('att') + 0.05, tot - relDur);
-  const relTc = Math.max(0.04, relDur * 0.28);
+  const fadeEnd = now + tot;
+  const zeroFloor = fadeEnd - 0.06;
+  const susLvl = Math.max(0.001, pk * P('sus'));
   env.gain.setValueAtTime(0.0, now);
   env.gain.linearRampToValueAtTime(pk, now + P('att'));
-  env.gain.setTargetAtTime(Math.max(0.001, pk * P('sus')), now + P('att'), Math.max(0.04, P('dec') * 0.35));
-  if(sHold > 0) env.gain.setTargetAtTime(Math.max(0.001, pk * P('sus')), now + P('att') + P('dec') + sHold, 0.05);
-  env.gain.setTargetAtTime(0.00001, relStart, relTc);
-  declick.gain.setValueAtTime(1.0, now + Math.max(0.05, tot - 0.12));
-  declick.gain.linearRampToValueAtTime(0.0, now + tot);
+  env.gain.setTargetAtTime(susLvl, now + P('att'), Math.max(0.04, P('dec') * 0.35));
+  if(sHold > 0) env.gain.setTargetAtTime(susLvl, now + P('att') + P('dec') + sHold, 0.05);
+  // Cancel any lingering decay and do a smooth linear ramp to zero before stopping
+  env.gain.cancelScheduledValues(relStart);
+  env.gain.setValueAtTime(susLvl, relStart);
+  env.gain.linearRampToValueAtTime(0.0001, Math.max(relStart + 0.02, zeroFloor));
+  env.gain.linearRampToValueAtTime(0.0, fadeEnd);
+  declick.gain.setValueAtTime(1.0, now);
+  declick.gain.setValueAtTime(1.0, Math.max(now + 0.01, zeroFloor));
+  declick.gain.linearRampToValueAtTime(0.0, fadeEnd);
 
   const preG = ac.createGain(); preG.gain.value = 1 + effDrv*1.15;
   const shaper = ac.createWaveShaper(); shaper.curve = makeDistCurve(effDrv); shaper.oversample='none';
@@ -846,7 +853,11 @@ function scheduleVoice(ac, mIn, fA, fB, fx, l1Node, l2Node, baseFreq, vel, isOff
   const shA=ac.createOscillator(); shA.type='triangle'; shA.frequency.setValueAtTime(Math.max(18,sF*2*shM),now); shA.frequency.exponentialRampToValueAtTime(Math.max(18,eF*2*shM),now+swT);
   const shB=ac.createOscillator(); shB.type='sawtooth'; shB.frequency.setValueAtTime(Math.max(18,sF*2*shM*1.006),now); shB.frequency.exponentialRampToValueAtTime(Math.max(18,eF*2*shM*1.006),now+swT);
   const shF=ac.createBiquadFilter(); shF.type='highpass'; shF.frequency.value=P('shim')===-12?90:380;
-  const shG=ac.createGain(); const shVol=P('shimMix')*0.34*P('rev'); shG.gain.setValueAtTime(0.0, now); shG.gain.linearRampToValueAtTime(shVol, now+Math.max(0.02, P('att'))); shG.gain.setTargetAtTime(0.0, relStart, relTc); shG.gain.linearRampToValueAtTime(0.0, now+tot);
+  const shG=ac.createGain(); const shVol=P('shimMix')*0.34*P('rev');
+  shG.gain.setValueAtTime(0.0, now);
+  shG.gain.linearRampToValueAtTime(shVol, now+Math.max(0.02, P('att')));
+  shG.gain.setValueAtTime(shVol, relStart);
+  shG.gain.linearRampToValueAtTime(0.0, now+tot);
   shA.connect(shF); shB.connect(shF); shF.connect(shG); shG.connect(conv);
   shA.start(now); shB.start(now); shA.stop(now+tot+0.25); shB.stop(now+tot+0.25); oscs.push(shA,shB);
 
@@ -878,11 +889,11 @@ function scheduleVoice(ac, mIn, fA, fB, fx, l1Node, l2Node, baseFreq, vel, isOff
     setTimeout(()=>{ vObj.clean(); try{declick.disconnect();hpS.disconnect();shG.disconnect();}catch(e){} activeVoices=activeVoices.filter(x=>x!==vObj); }, Math.ceil((tot+0.65)*1000));
     if(mode!=='poly' && activeVoices.length>1){
       const old=activeVoices.shift();
-      old.declick.gain.cancelScheduledValues(now); old.declick.gain.setTargetAtTime(0.0001,now,0.025);
+      old.declick.gain.cancelScheduledValues(now); old.declick.gain.setValueAtTime(old.declick.gain.value || 1.0, now); old.declick.gain.linearRampToValueAtTime(0.0, now+0.06);
       setTimeout(()=>{ old.clean(); try{ old.oscs.forEach(o=>o.stop()); old.ns.stop(); }catch(e){} }, 140);
     } else if(activeVoices.length>4){
       const old=activeVoices.shift();
-      old.declick.gain.cancelScheduledValues(now); old.declick.gain.setTargetAtTime(0.0001,now,0.025);
+      old.declick.gain.cancelScheduledValues(now); old.declick.gain.setValueAtTime(old.declick.gain.value || 1.0, now); old.declick.gain.linearRampToValueAtTime(0.0, now+0.06);
       setTimeout(()=>{ old.clean(); try{ old.oscs.forEach(o=>o.stop()); old.ns.stop(); }catch(e){} }, 140);
     }
   }
@@ -902,7 +913,7 @@ function triggerBraam(freq=lastFreq, vel=0.92, glissSlide=false){
 
 document.getElementById('stopBtn').onclick = () => {
   if(!ctx) return; const now=ctx.currentTime;
-  activeVoices.forEach(v=>{ try{ (v.declick||v.env).gain.cancelScheduledValues(now); (v.declick||v.env).gain.setTargetAtTime(0.0001,now,0.025); v.oscs.forEach(o=>o.stop(now+0.14)); v.ns.stop(now+0.14); setTimeout(()=>v.clean(),160); }catch(e){} });
+  activeVoices.forEach(v=>{ try{ (v.declick||v.env).gain.cancelScheduledValues(now); (v.declick||v.env).gain.setValueAtTime(1.0, now); (v.declick||v.env).gain.linearRampToValueAtTime(0.0, now+0.06); v.oscs.forEach(o=>o.stop(now+0.14)); v.ns.stop(now+0.14); setTimeout(()=>v.clean(),160); }catch(e){} });
   activeVoices=[]; activeGlideOscs=[]; showNotice('All voices silenced');
 };
 document.getElementById('fireBtn').onclick = () => triggerBraam(lastFreq, 0.95, false);
