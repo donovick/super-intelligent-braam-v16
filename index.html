@@ -177,7 +177,7 @@
   <div class="topbar">
     <div class="brand">
       <h1>Super Intelligent Braam</h1>
-      <span>v18 Master · End-of-Tail Crackle Fix</span>
+      <span>v19 Master · Shimmer & Timestamp Click Fix</span>
     </div>
     <div class="actions">
       <div class="master-strip" title="Master Output Volume (-60 dB to +2.9 dB)">
@@ -789,14 +789,16 @@ function scheduleVoice(ac, mIn, fA, fB, fx, l1Node, l2Node, baseFreq, vel, isOff
   const stack = mode==='unison' ? [-1.5,-0.5,0.5,1.5] : [0];
   const env = ac.createGain(), declick = ac.createGain(), pk = (P('limit')*vel)/Math.sqrt(stack.length);
   declick.gain.setValueAtTime(1.0, now);
-  const relStart = Math.max(now + P('att') + 0.05, tot - P('rel'));
-  const relTc = Math.max(0.04, P('rel') * 0.35);
+  const relDur = Math.max(0.08, P('rel'));
+  const relStart = now + Math.max(P('att') + 0.05, tot - relDur);
+  const relTc = Math.max(0.04, relDur * 0.28);
   env.gain.setValueAtTime(0.0, now);
   env.gain.linearRampToValueAtTime(pk, now + P('att'));
   env.gain.setTargetAtTime(Math.max(0.001, pk * P('sus')), now + P('att'), Math.max(0.04, P('dec') * 0.35));
   if(sHold > 0) env.gain.setTargetAtTime(Math.max(0.001, pk * P('sus')), now + P('att') + P('dec') + sHold, 0.05);
-  env.gain.setTargetAtTime(0.0001, relStart, relTc);
-  env.gain.setTargetAtTime(0.0, now + tot - 0.06, 0.02);
+  env.gain.setTargetAtTime(0.00001, relStart, relTc);
+  declick.gain.setValueAtTime(1.0, now + Math.max(0.05, tot - 0.12));
+  declick.gain.linearRampToValueAtTime(0.0, now + tot);
 
   const preG = ac.createGain(); preG.gain.value = 1 + effDrv*1.15;
   const shaper = ac.createWaveShaper(); shaper.curve = makeDistCurve(effDrv); shaper.oversample='none';
@@ -812,7 +814,7 @@ function scheduleVoice(ac, mIn, fA, fB, fx, l1Node, l2Node, baseFreq, vel, isOff
     if(mode==='legato'&&!isOff){ sub.frequency.setValueAtTime(Math.max(10,lastFreq),now); sub.frequency.exponentialRampToValueAtTime(eF,now+P('vParam')*0.7+0.04); }
     else { sub.frequency.setValueAtTime(Math.max(10,sF*dm),now); sub.frequency.exponentialRampToValueAtTime(Math.max(10,eF*dm),now+swT); }
     if(Math.abs(pitchCents)>1) sub.detune.setValueAtTime(pitchCents,now);
-    sub.connect(preG); sub.start(now); sub.stop(now+tot+0.12); oscs.push(sub);
+    sub.connect(preG); sub.start(now); sub.stop(now+tot+0.25); oscs.push(sub);
 
     const br=ac.createOscillator(); br.type='sawtooth';
     br.frequency.setValueAtTime(Math.max(16,sF*2*dm),now); br.frequency.exponentialRampToValueAtTime(Math.max(16,eF*2*dm),now+swT);
@@ -820,12 +822,12 @@ function scheduleVoice(ac, mIn, fA, fB, fx, l1Node, l2Node, baseFreq, vel, isOff
     const bg=ac.createGain(); bg.gain.value=P('brass')*0.42;
     const pan=ac.createStereoPanner(); pan.pan.value=stack.length>1?((idx/(stack.length-1))*2-1)*0.65*Math.min(1,effWidth):0; pans.push(pan);
     br.connect(bg); bg.connect(pan); pan.connect(preG); bg.connect(f1); bg.connect(f2);
-    br.start(now); br.stop(now+tot+0.12); oscs.push(br);
+    br.start(now); br.stop(now+tot+0.25); oscs.push(br);
   });
 
   const subOct=ac.createOscillator(); subOct.type='sine';
   subOct.frequency.setValueAtTime(Math.max(10,sF*0.5),now); subOct.frequency.exponentialRampToValueAtTime(Math.max(10,eF*0.5),now+swT);
-  const subOG=ac.createGain(); subOG.gain.value=P('subOctave')*0.58; subOct.connect(subOG); subOct.start(now); subOct.stop(now+tot+0.12); oscs.push(subOct);
+  const subOG=ac.createGain(); subOG.gain.value=P('subOctave')*0.58; subOct.connect(subOG); subOct.start(now); subOct.stop(now+tot+0.25); oscs.push(subOct);
 
   if(!ac.__anvilBuf){
     const nLen=Math.floor(ac.sampleRate*0.32), nb=ac.createBuffer(1,nLen,ac.sampleRate), nd=nb.getChannelData(0);
@@ -844,9 +846,9 @@ function scheduleVoice(ac, mIn, fA, fB, fx, l1Node, l2Node, baseFreq, vel, isOff
   const shA=ac.createOscillator(); shA.type='triangle'; shA.frequency.setValueAtTime(Math.max(18,sF*2*shM),now); shA.frequency.exponentialRampToValueAtTime(Math.max(18,eF*2*shM),now+swT);
   const shB=ac.createOscillator(); shB.type='sawtooth'; shB.frequency.setValueAtTime(Math.max(18,sF*2*shM*1.006),now); shB.frequency.exponentialRampToValueAtTime(Math.max(18,eF*2*shM*1.006),now+swT);
   const shF=ac.createBiquadFilter(); shF.type='highpass'; shF.frequency.value=P('shim')===-12?90:380;
-  const shG=ac.createGain(); shG.gain.value=P('shimMix')*0.34*P('rev');
+  const shG=ac.createGain(); const shVol=P('shimMix')*0.34*P('rev'); shG.gain.setValueAtTime(0.0, now); shG.gain.linearRampToValueAtTime(shVol, now+Math.max(0.02, P('att'))); shG.gain.setTargetAtTime(0.0, relStart, relTc); shG.gain.linearRampToValueAtTime(0.0, now+tot);
   shA.connect(shF); shB.connect(shF); shF.connect(shG); shG.connect(conv);
-  shA.start(now); shB.start(now); shA.stop(now+tot+0.12); shB.stop(now+tot+0.12); oscs.push(shA,shB);
+  shA.start(now); shB.start(now); shA.stop(now+tot+0.25); shB.stop(now+tot+0.25); oscs.push(shA,shB);
 
   let temp=[];
   if(isOff){
@@ -873,7 +875,7 @@ function scheduleVoice(ac, mIn, fA, fB, fx, l1Node, l2Node, baseFreq, vel, isOff
     activeGlideOscs = oscs;
     const vObj = { env, declick, oscs, ns, clean:()=>lConns.forEach(([s,g])=>{try{s.disconnect(g);g.disconnect();}catch(e){}}) };
     activeVoices.push(vObj);
-    setTimeout(()=>{ vObj.clean(); try{declick.disconnect();hpS.disconnect();shG.disconnect();}catch(e){} activeVoices=activeVoices.filter(x=>x!==vObj); }, Math.ceil((tot+0.4)*1000));
+    setTimeout(()=>{ vObj.clean(); try{declick.disconnect();hpS.disconnect();shG.disconnect();}catch(e){} activeVoices=activeVoices.filter(x=>x!==vObj); }, Math.ceil((tot+0.65)*1000));
     if(mode!=='poly' && activeVoices.length>1){
       const old=activeVoices.shift();
       old.declick.gain.cancelScheduledValues(now); old.declick.gain.setTargetAtTime(0.0001,now,0.025);
