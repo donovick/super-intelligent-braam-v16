@@ -177,7 +177,7 @@
   <div class="topbar">
     <div class="brand">
       <h1>Super Intelligent Braam</h1>
-      <span>v15 Master · Spectral Balance</span>
+      <span>v18 Master · End-of-Tail Crackle Fix</span>
     </div>
     <div class="actions">
       <div class="master-strip" title="Master Output Volume (-60 dB to +2.9 dB)">
@@ -477,19 +477,9 @@ const PRESETS = {
   shimmer: { name:'Astral Shimmer Braam',   startF:210, endF:15, sweepT:2.60, brass:0.65, subOctave:0.30, drive:0.50, metal:0.85, formant:0.60, resQ:11.0,cutoffNorm:0.58, filtType:'lowpass', att:0.015,dec:2.10, sus:0.52, rel:3.10, envFilt:2400, ppMix:0.44, shim:12, shimMix:0.68, rev:0.85, aiAmt:0.65 },
   tectonic:{ name:'Tectonic Brass Wall',    startF:78,  endF:28, sweepT:0.95, brass:1.00, subOctave:0.45, drive:0.90, metal:0.60, formant:0.92, resQ:9.5, cutoffNorm:0.44, filtType:'bandpass',att:0.01, dec:1.10, sus:0.70, rel:1.15, envFilt:1850, ppMix:0.32, shim:0,  shimMix:0.14, rev:0.44, aiAmt:0.68 },
   abyss:   { name:'Reactor Abyss Drone',    startF:68,  endF:12, sweepT:5.20, brass:0.58, subOctave:0.65, drive:0.48, metal:0.28, formant:0.42, resQ:12.5,cutoffNorm:0.29, filtType:'lowpass', att:0.35, dec:3.20, sus:0.74, rel:4.50, envFilt:1100, ppMix:0.52, shim:-12,shimMix:0.48, rev:0.88, aiAmt:0.78 },
-  foghorn: { name:'Cinematic Foghorn',        startF:88,  endF:24, sweepT:2.40, brass:1.00, subOctave:0.30, drive:0.55, metal:0.20, formant:0.95, resQ:7.0, cutoffNorm:0.46, filtType:'lowpass', att:0.12, dec:1.80, sus:0.66, rel:2.80, envFilt:1700, ppMix:0.20, shim:0,  shimMix:0.12, rev:0.78, aiAmt:0.72 },
-  siren:   { name:'Dystopian Siren Wail',     startF:240, endF:40, sweepT:4.80, brass:0.88, subOctave:0.15, drive:0.58, metal:0.30, formant:0.70, resQ:13.0,cutoffNorm:0.62, filtType:'bandpass',att:0.60, dec:2.60, sus:0.60, rel:3.20, envFilt:2800, ppMix:0.46, shim:12, shimMix:0.38, rev:0.70, aiAmt:0.60 },
-  glacier: { name:'Glacier Cathedral Pad',    startF:132, endF:30, sweepT:5.60, brass:0.40, subOctave:0.34, drive:0.22, metal:0.10, formant:0.30, resQ:5.5, cutoffNorm:0.52, filtType:'lowpass', att:1.40, dec:3.50, sus:0.80, rel:5.20, envFilt:1500, ppMix:0.38, shim:12, shimMix:0.72, rev:0.95, aiAmt:0.80 },
-  warhorn: { name:'Warhorn Stinger',          startF:104, endF:32, sweepT:0.45, brass:1.00, subOctave:0.42, drive:0.85, metal:0.75, formant:0.88, resQ:8.5, cutoffNorm:0.50, filtType:'lowpass', att:0.005,dec:0.70, sus:0.40, rel:0.90, envFilt:2600, ppMix:0.24, shim:0,  shimMix:0.10, rev:0.40, aiAmt:0.66 },
-  sonar:   { name:'Haunted Sonar Ping',       startF:190, endF:20, sweepT:1.60, brass:0.25, subOctave:0.50, drive:0.32, metal:0.95, formant:0.20, resQ:16.0,cutoffNorm:0.56, filtType:'bandpass',att:0.004,dec:1.20, sus:0.20, rel:3.60, envFilt:3200, ppMix:0.72, shim:12, shimMix:0.30, rev:0.82, aiAmt:0.58 },
-  molten:  { name:'Molten Distortion Wall',   startF:96,  endF:26, sweepT:1.30, brass:0.92, subOctave:0.55, drive:1.00, metal:0.65, formant:0.80, resQ:14.0,cutoffNorm:0.40, filtType:'lowpass', att:0.012,dec:1.50, sus:0.72, rel:1.40, envFilt:2200, ppMix:0.16, shim:-12,shimMix:0.20, rev:0.36, aiAmt:0.90 },
-  whale:   { name:'Whale Song Infrasound',    startF:150, endF:13, sweepT:5.80, brass:0.18, subOctave:0.82, drive:0.30, metal:0.05, formant:0.15, resQ:10.0,cutoffNorm:0.30, filtType:'lowpass', att:0.90, dec:4.20, sus:0.70, rel:5.50, envFilt:1300, ppMix:0.58, shim:12, shimMix:0.58, rev:0.92, aiAmt:0.76 },
-  dusty:   { name:'Dusty Western Brass',      startF:70,  endF:34, sweepT:0.80, brass:0.82, subOctave:0.20, drive:0.28, metal:0.18, formant:1.00, resQ:3.5, cutoffNorm:0.54, filtType:'lowpass', att:0.06, dec:0.95, sus:0.74, rel:1.10, envFilt:1200, ppMix:0.30, shim:0,  shimMix:0.06, rev:0.30, aiAmt:0.55 },
-  hollow:  { name:'Hollow Void Whoosh',       startF:220, endF:18, sweepT:2.00, brass:0.50, subOctave:0.28, drive:0.40, metal:0.35, formant:0.50, resQ:9.0, cutoffNorm:0.60, filtType:'notch',   att:0.45, dec:1.90, sus:0.30, rel:3.00, envFilt:-1500,ppMix:0.50, shim:0,  shimMix:0.34, rev:0.86, aiAmt:0.62 },
-  neon:    { name:'Neon Reverse Swell',       startF:180, endF:36, sweepT:1.20, brass:0.70, subOctave:0.25, drive:0.45, metal:0.40, formant:0.60, resQ:12.0,cutoffNorm:0.38, filtType:'lowpass', att:1.50, dec:0.40, sus:0.85, rel:0.60, envFilt:3600, ppMix:0.40, shim:12, shimMix:0.50, rev:0.66, aiAmt:0.64 },
-  pocket:  { name:'Pocket Punch',             startF:120, endF:30, sweepT:0.30, brass:0.70, subOctave:0.60, drive:0.70, metal:0.80, formant:0.50, resQ:6.0, cutoffNorm:0.42, filtType:'lowpass', att:0.003,dec:0.35, sus:0.25, rel:0.45, envFilt:1600, ppMix:0.10, shim:-12,shimMix:0.08, rev:0.18, aiAmt:0.70 },
-  colossus:{ name:'Colossus Doom Drone',      startF:60,  endF:11, sweepT:6.00, brass:0.72, subOctave:0.90, drive:0.74, metal:0.22, formant:0.55, resQ:11.0,cutoffNorm:0.26, filtType:'lowpass', att:0.60, dec:4.50, sus:0.78, rel:5.80, envFilt:900,  ppMix:0.34, shim:-12,shimMix:0.40, rev:0.90, aiAmt:0.85 },
-  highrise:{ name:'Skyline Highpass Rise',    startF:200, endF:42, sweepT:3.20, brass:0.85, subOctave:0.10, drive:0.50, metal:0.55, formant:0.65, resQ:8.0, cutoffNorm:0.18, filtType:'highpass',att:0.80, dec:2.20, sus:0.70, rel:2.50, envFilt:3400, ppMix:0.36, shim:12, shimMix:0.44, rev:0.60, aiAmt:0.62 }
+  imax:     { name:'IMAX Infrasonic',         startF:65,  endF:16, sweepT:1.35, brass:0.72, subOctave:0.65, drive:0.48, metal:0.42, formant:0.50, resQ:4.2,  cutoffNorm:0.34, filtType:'lowpass', att:0.03,  dec:1.80, sus:0.65, rel:1.10, envFilt:2400, ppMix:0.20, shim:0,   shimMix:0.15, rev:0.36, aiAmt:0.85 },
+  scifi:    { name:'Sci-Fi Metal Tear',       startF:95,  endF:22, sweepT:1.80, brass:0.95, subOctave:0.40, drive:0.82, metal:0.90, formant:0.88, resQ:8.5,  cutoffNorm:0.54, filtType:'lowpass', att:0.015, dec:1.60, sus:0.58, rel:1.40, envFilt:3600, ppMix:0.34, shim:12,  shimMix:0.45, rev:0.52, aiAmt:0.78 },
+  orch:     { name:'Hybrid Brass Sub',        startF:82,  endF:28, sweepT:0.95, brass:0.90, subOctave:0.50, drive:0.34, metal:0.35, formant:0.75, resQ:2.8,  cutoffNorm:0.42, filtType:'lowpass', att:0.04,  dec:1.30, sus:0.70, rel:1.25, envFilt:1900, ppMix:0.24, shim:0,   shimMix:0.20, rev:0.44, aiAmt:0.72 }
 };
 
 const MOD_SOURCES = ['LFO 1','LFO 2','ADSR Env','Mod Wheel','Velocity','Pitch Wheel'];
@@ -685,7 +675,7 @@ const distCache = new Map();
 function makeDistCurve(amount){
   const kB = Math.round(Math.max(0,Math.min(1,amount))*40)/40;
   if(distCache.has(kB)) return distCache.get(kB);
-  const n=44100, c=new Float32Array(n), k=kB*72;
+  const n=4096, c=new Float32Array(n), k=kB*72;
   for(let i=0;i<n;i++){ const x=(i*2)/n-1; c[i]=((3+k)*x*20*Math.PI/180)/(Math.PI+k*Math.abs(x)); }
   distCache.set(kB, c); return c;
 }
@@ -694,9 +684,16 @@ function makeImpulse(ac, dur){
   let s0=133791, s1=884217;
   for(let ch=0;ch<2;ch++){
     const d=buf.getChannelData(ch);
+    let prev=0;
     for(let i=0;i<len;i++){
+      const t=i/len;
+      const env=Math.min(1,i/400)*Math.pow(1-t,2.6);
       let s=ch?s1:s0; s=(s*1664525+1013904223)>>>0; if(ch) s1=s; else s0=s;
-      d[i]=((s/0xffffffff)*2-1)*Math.pow(1-i/len,2.5);
+      const white=(s/0xffffffff)*2-1;
+      const hp=white-prev;
+      prev=white*0.97;
+      const edge = i > len - 128 ? (len - i) / 128 : 1;
+      d[i]=hp*env*edge*0.42;
     }
   }
   return buf;
@@ -705,9 +702,12 @@ function makeImpulse(ac, dur){
 // Shared FX bus (one delay + one convolver for ALL voices instead of one per note)
 function makeFx(ac, out, rb){
   const ppIn=ac.createGain(), dL=ac.createDelay(2), dR=ac.createDelay(2), fbL=ac.createGain(), fbR=ac.createGain(), mg=ac.createChannelMerger(2);
+  const dampL=ac.createBiquadFilter(), dampR=ac.createBiquadFilter();
+  dampL.type='lowpass'; dampL.frequency.value=3800; dampL.Q.value=0.7;
+  dampR.type='lowpass'; dampR.frequency.value=3800; dampR.Q.value=0.7;
   const revIn=ac.createGain(), conv=ac.createConvolver(), rvG=ac.createGain();
   conv.buffer=rb;
-  ppIn.connect(dL); dL.connect(fbL); fbL.connect(dR); dR.connect(fbR); fbR.connect(dL);
+  ppIn.connect(dL); dL.connect(dampL); dampL.connect(fbL); fbL.connect(dR); dR.connect(dampR); dampR.connect(fbR); fbR.connect(dL);
   dL.connect(mg,0,0); dR.connect(mg,0,1); mg.connect(out);
   revIn.connect(conv); conv.connect(rvG); rvG.connect(out);
   const fx={ppIn,dL,dR,fbL,fbR,revIn,rvG};
@@ -718,41 +718,42 @@ function updateFx(ac, fx, instant){
   const set=(prm,v,tc)=>{ if(instant) prm.value=v; else prm.setTargetAtTime(v,t,tc); };
   set(fx.ppIn.gain,P('ppMix')*0.85,0.03);
   set(fx.dL.delayTime,P('ppTime'),0.08); set(fx.dR.delayTime,P('ppTime'),0.08);
-  set(fx.fbL.gain,Math.min(0.82,P('ppFeedback')),0.03); set(fx.fbR.gain,Math.min(0.82,P('ppFeedback')),0.03);
+  const fbCap = Math.min(0.68, P('ppFeedback') * 0.85);
+  set(fx.fbL.gain, fbCap, 0.04); set(fx.fbR.gain, fbCap, 0.04);
   set(fx.rvG.gain,P('rev')*0.58,0.03);
 }
 // Transparent below 0.6, smooth knee above, never exceeds ~-0.9 dBFS (prevents digital clipping crackle)
 function makeSoftClip(ac){
   const n=4097, c=new Float32Array(n);
   for(let i=0;i<n;i++){ const x=(i/(n-1))*2-1, a=Math.abs(x); c[i]=Math.sign(x)*(a<0.6?a:0.6+0.4*Math.tanh((a-0.6)/0.4)); }
-  const w=ac.createWaveShaper(); w.curve=c; w.oversample='4x'; return w;
+  const w=ac.createWaveShaper(); w.curve=c; w.oversample='2x'; return w;
 }
 
 function initAudio(){
   if(!ctx){
     ctx = new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});
     revBuf = makeImpulse(ctx, 2.9);
-    analyser = ctx.createAnalyser(); analyser.fftSize = 8192; analyser.smoothingTimeConstant = 0.82;
+    analyser = ctx.createAnalyser(); analyser.fftSize = 4096; analyser.smoothingTimeConstant = 0.85;
     const sp = ctx.createChannelSplitter(2);
     lAnalyser = ctx.createAnalyser(); rAnalyser = ctx.createAnalyser();
     lAnalyser.fftSize = rAnalyser.fftSize = 1024;
     lBuf = new Float32Array(1024); rBuf = new Float32Array(1024);
 
-    masterIn = ctx.createGain();
+    masterIn = ctx.createGain(); masterIn.gain.value = 0.55;
     filterA = ctx.createBiquadFilter(); filterB = ctx.createBiquadFilter();
     configFilters(filterA, filterB, S('filtType'), cutoffHz, P('resQ'));
     window.__lastFType = S('filtType');
     aiMud = ctx.createBiquadFilter(); aiMud.type='peaking'; aiMud.frequency.value=260; aiMud.Q.value=1.4; aiMud.gain.value=-5.5*P('aiAmt');
     aiAir = ctx.createBiquadFilter(); aiAir.type='highshelf'; aiAir.frequency.value=2400; aiAir.gain.value=2.8*P('aiAmt');
-    const comp = ctx.createDynamicsCompressor(); comp.threshold.value=-6; comp.knee.value=6; comp.ratio.value=12; comp.attack.value=0.002; comp.release.value=0.14;
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value=-9; comp.knee.value=12; comp.ratio.value=6; comp.attack.value=0.018; comp.release.value=0.26;
     masterOut = ctx.createGain(); masterOut.gain.value = P('masterVol');
     fxLive = makeFx(ctx, masterIn, revBuf);
 
     lfo1 = ctx.createOscillator(); lfo1.type=S('lfo1Wave'); lfo1.frequency.value=P('lfo1'); lfo1Out=ctx.createGain(); lfo1.connect(lfo1Out); lfo1.start();
     lfo2 = ctx.createOscillator(); lfo2.type=S('lfo2Wave'); lfo2.frequency.value=P('lfo2'); lfo2Out=ctx.createGain(); lfo2.connect(lfo2Out); lfo2.start();
 
-    masterIn.connect(filterA); filterA.connect(filterB); filterB.connect(aiMud); aiMud.connect(aiAir); aiAir.connect(comp); comp.connect(masterOut);
-    const sc=makeSoftClip(ctx); masterOut.connect(sc); sc.connect(analyser); analyser.connect(sp); sp.connect(lAnalyser,0); sp.connect(rAnalyser,1); analyser.connect(ctx.destination);
+    masterIn.connect(filterA); filterA.connect(filterB); filterB.connect(aiMud); aiMud.connect(aiAir); aiAir.connect(masterOut); masterOut.connect(comp);
+    const sc=makeSoftClip(ctx); comp.connect(sc); sc.connect(analyser); analyser.connect(sp); sp.connect(lAnalyser,0); sp.connect(rAnalyser,1); analyser.connect(ctx.destination);
     startMeter();
   }
   if(ctx.state==='suspended') ctx.resume();
@@ -776,25 +777,29 @@ function scheduleVoice(ac, mIn, fA, fB, fx, l1Node, l2Node, baseFreq, vel, isOff
   const tot = Math.max(swT, P('att')+P('dec')+sHold) + P('rel');
 
   const envFilt = (fn, qs) => {
-    fn.Q.setTargetAtTime(Math.max(0.5, effQ*qs), now, 0.02);
+    fn.Q.setTargetAtTime(Math.max(0.5, effQ*qs), now, 0.025);
     const cur = Math.max(24, Math.min(18000, fn.frequency.value || cutoffHz));
-    fn.frequency.cancelScheduledValues(now);
-    fn.frequency.setValueAtTime(cur, now);
-    fn.frequency.exponentialRampToValueAtTime(Math.max(24, Math.min(18000, cutoffHz+P('envFilt')+cOff)), now+Math.max(0.005,P('att'))+0.04);
-    fn.frequency.exponentialRampToValueAtTime(Math.max(24, Math.min(18000, cutoffHz+mw*420)), now+P('att')+P('dec')+sHold);
+    if (typeof fn.frequency.cancelAndHoldAtTime === 'function') fn.frequency.cancelAndHoldAtTime(now);
+    else { fn.frequency.cancelScheduledValues(now); fn.frequency.setValueAtTime(cur, now); }
+    fn.frequency.setTargetAtTime(Math.max(24, Math.min(18000, cutoffHz+P('envFilt')+cOff)), now+0.005, Math.max(0.012, P('att')*0.35 + 0.01));
+    fn.frequency.setTargetAtTime(Math.max(24, Math.min(18000, cutoffHz+mw*420)), now+Math.max(0.02, P('att')+0.04), Math.max(0.06, (P('dec')+sHold)*0.32));
   };
   if(fType==='lowpass'||fType==='highpass'){ envFilt(fA,0.72); envFilt(fB,0.45); } else envFilt(fA,1);
 
   const stack = mode==='unison' ? [-1.5,-0.5,0.5,1.5] : [0];
-  const env = ac.createGain(), pk = (P('limit')*vel)/Math.sqrt(stack.length);
-  env.gain.setValueAtTime(0.0001, now);
-  env.gain.linearRampToValueAtTime(pk, now+P('att'));
-  env.gain.exponentialRampToValueAtTime(Math.max(0.001,pk*P('sus')), now+P('att')+P('dec'));
-  if(sHold>0) env.gain.setValueAtTime(Math.max(0.001,pk*P('sus')), now+P('att')+P('dec')+sHold);
-  env.gain.exponentialRampToValueAtTime(0.0001, now+tot);
+  const env = ac.createGain(), declick = ac.createGain(), pk = (P('limit')*vel)/Math.sqrt(stack.length);
+  declick.gain.setValueAtTime(1.0, now);
+  const relStart = Math.max(now + P('att') + 0.05, tot - P('rel'));
+  const relTc = Math.max(0.04, P('rel') * 0.35);
+  env.gain.setValueAtTime(0.0, now);
+  env.gain.linearRampToValueAtTime(pk, now + P('att'));
+  env.gain.setTargetAtTime(Math.max(0.001, pk * P('sus')), now + P('att'), Math.max(0.04, P('dec') * 0.35));
+  if(sHold > 0) env.gain.setTargetAtTime(Math.max(0.001, pk * P('sus')), now + P('att') + P('dec') + sHold, 0.05);
+  env.gain.setTargetAtTime(0.0001, relStart, relTc);
+  env.gain.setTargetAtTime(0.0, now + tot - 0.06, 0.02);
 
   const preG = ac.createGain(); preG.gain.value = 1 + effDrv*1.15;
-  const shaper = ac.createWaveShaper(); shaper.curve = makeDistCurve(effDrv); shaper.oversample='2x';
+  const shaper = ac.createWaveShaper(); shaper.curve = makeDistCurve(effDrv); shaper.oversample='none';
   const f1 = ac.createBiquadFilter(); f1.type='bandpass'; f1.frequency.value=340+effFmt*120; f1.Q.value=3.5;
   const f2 = ac.createBiquadFilter(); f2.type='bandpass'; f2.frequency.value=780+effFmt*260; f2.Q.value=4.0;
   const fmtG = ac.createGain(); fmtG.gain.value = effFmt*0.85;
@@ -822,9 +827,12 @@ function scheduleVoice(ac, mIn, fA, fB, fx, l1Node, l2Node, baseFreq, vel, isOff
   subOct.frequency.setValueAtTime(Math.max(10,sF*0.5),now); subOct.frequency.exponentialRampToValueAtTime(Math.max(10,eF*0.5),now+swT);
   const subOG=ac.createGain(); subOG.gain.value=P('subOctave')*0.58; subOct.connect(subOG); subOct.start(now); subOct.stop(now+tot+0.12); oscs.push(subOct);
 
-  const nLen=Math.floor(ac.sampleRate*0.32), nBuf=ac.createBuffer(1,nLen,ac.sampleRate), nd=nBuf.getChannelData(0);
-  let sd=42069; for(let i=0;i<nLen;i++){ sd=(sd*1664525+1013904223)>>>0; nd[i]=((sd/0xffffffff)*2-1)*Math.exp(-i/(ac.sampleRate*0.055)); }
-  const ns=ac.createBufferSource(); ns.buffer=nBuf;
+  if(!ac.__anvilBuf){
+    const nLen=Math.floor(ac.sampleRate*0.32), nb=ac.createBuffer(1,nLen,ac.sampleRate), nd=nb.getChannelData(0);
+    let sd=42069; for(let i=0;i<nLen;i++){ sd=(sd*1664525+1013904223)>>>0; nd[i]=((sd/0xffffffff)*2-1)*Math.exp(-i/(ac.sampleRate*0.055)); }
+    ac.__anvilBuf=nb;
+  }
+  const ns=ac.createBufferSource(); ns.buffer=ac.__anvilBuf;
   const bp=ac.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=1950; bp.Q.value=4.5;
   const mG=ac.createGain(); mG.gain.value=P('metal')*vel*0.78; ns.connect(bp); bp.connect(mG); ns.start(now);
 
@@ -859,15 +867,22 @@ function scheduleVoice(ac, mIn, fA, fB, fx, l1Node, l2Node, baseFreq, vel, isOff
   });
 
   f1.connect(fmtG); f2.connect(fmtG); preG.connect(shaper); shaper.connect(env); fmtG.connect(env); mG.connect(env); subOG.connect(env);
-  env.connect(lpM); lpM.connect(mIn); env.connect(hpS); hpS.connect(mIn); hpS.connect(fx.ppIn); hpS.connect(fx.revIn);
+  env.connect(declick); declick.connect(lpM); lpM.connect(mIn); declick.connect(hpS); hpS.connect(mIn); hpS.connect(fx.ppIn); hpS.connect(fx.revIn);
 
   if(!isOff){
     activeGlideOscs = oscs;
-    const vObj = { env, oscs, ns, clean:()=>lConns.forEach(([s,g])=>{try{s.disconnect(g);g.disconnect();}catch(e){}}) };
+    const vObj = { env, declick, oscs, ns, clean:()=>lConns.forEach(([s,g])=>{try{s.disconnect(g);g.disconnect();}catch(e){}}) };
     activeVoices.push(vObj);
-    setTimeout(()=>{ vObj.clean(); try{hpS.disconnect();shG.disconnect();}catch(e){} activeVoices=activeVoices.filter(x=>x!==vObj); }, Math.ceil((tot+0.35)*1000));
-    if(mode!=='poly' && activeVoices.length>1){ const old=activeVoices.shift(); old.env.gain.cancelScheduledValues(now); old.env.gain.setTargetAtTime(0.0001,now,0.012); old.clean(); }
-    else if(activeVoices.length>4){ const old=activeVoices.shift(); old.env.gain.cancelScheduledValues(now); old.env.gain.setTargetAtTime(0.0001,now,0.015); old.clean(); }
+    setTimeout(()=>{ vObj.clean(); try{declick.disconnect();hpS.disconnect();shG.disconnect();}catch(e){} activeVoices=activeVoices.filter(x=>x!==vObj); }, Math.ceil((tot+0.4)*1000));
+    if(mode!=='poly' && activeVoices.length>1){
+      const old=activeVoices.shift();
+      old.declick.gain.cancelScheduledValues(now); old.declick.gain.setTargetAtTime(0.0001,now,0.025);
+      setTimeout(()=>{ old.clean(); try{ old.oscs.forEach(o=>o.stop()); old.ns.stop(); }catch(e){} }, 140);
+    } else if(activeVoices.length>4){
+      const old=activeVoices.shift();
+      old.declick.gain.cancelScheduledValues(now); old.declick.gain.setTargetAtTime(0.0001,now,0.025);
+      setTimeout(()=>{ old.clean(); try{ old.oscs.forEach(o=>o.stop()); old.ns.stop(); }catch(e){} }, 140);
+    }
   }
 }
 
@@ -885,7 +900,7 @@ function triggerBraam(freq=lastFreq, vel=0.92, glissSlide=false){
 
 document.getElementById('stopBtn').onclick = () => {
   if(!ctx) return; const now=ctx.currentTime;
-  activeVoices.forEach(v=>{ try{ v.env.gain.cancelScheduledValues(now); v.env.gain.setTargetAtTime(0.0001,now,0.015); v.oscs.forEach(o=>o.stop(now+0.08)); v.ns.stop(now+0.08); v.clean(); }catch(e){} });
+  activeVoices.forEach(v=>{ try{ (v.declick||v.env).gain.cancelScheduledValues(now); (v.declick||v.env).gain.setTargetAtTime(0.0001,now,0.025); v.oscs.forEach(o=>o.stop(now+0.14)); v.ns.stop(now+0.14); setTimeout(()=>v.clean(),160); }catch(e){} });
   activeVoices=[]; activeGlideOscs=[]; showNotice('All voices silenced');
 };
 document.getElementById('fireBtn').onclick = () => triggerBraam(lastFreq, 0.95, false);
@@ -1034,13 +1049,13 @@ document.getElementById('wavBtn').onclick=async()=>{
   try{
     const sr=parseInt(S('srSel'),10), dur=Math.max(P('sweepT'),P('att')+P('dec'))+P('rel')+3.2;
     const off=new OfflineAudioContext(2, Math.ceil(sr*dur), sr);
-    const mIn=off.createGain(), fA=off.createBiquadFilter(), fB=off.createBiquadFilter();
+    const mIn=off.createGain(); mIn.gain.value = 0.55; const fA=off.createBiquadFilter(), fB=off.createBiquadFilter();
     configFilters(fA, fB, S('filtType'), cutoffHz, P('resQ'));
     const mud=off.createBiquadFilter(); mud.type='peaking'; mud.frequency.value=260; mud.Q.value=1.4; mud.gain.value=-5.5*P('aiAmt');
     const air=off.createBiquadFilter(); air.type='highshelf'; air.frequency.value=2400; air.gain.value=2.8*P('aiAmt');
-    const cmp=off.createDynamicsCompressor(); cmp.threshold.value=-6; cmp.knee.value=6; cmp.ratio.value=12; cmp.attack.value=0.002; cmp.release.value=0.14;
+    const cmp=off.createDynamicsCompressor(); cmp.threshold.value=-9; cmp.knee.value=12; cmp.ratio.value=6; cmp.attack.value=0.018; cmp.release.value=0.26;
     const out=off.createGain(); out.gain.value=P('masterVol');
-    mIn.connect(fA); fA.connect(fB); fB.connect(mud); mud.connect(air); air.connect(cmp); cmp.connect(out); const scO=makeSoftClip(off); out.connect(scO); scO.connect(off.destination);
+    mIn.connect(fA); fA.connect(fB); fB.connect(mud); mud.connect(air); air.connect(out); out.connect(cmp); const scO=makeSoftClip(off); cmp.connect(scO); scO.connect(off.destination);
     scheduleVoice(off, mIn, fA, fB, makeFx(off, mIn, makeImpulse(off,2.9)), null, null, lastFreq, 0.95, true);
     const ren=await off.startRendering(), len=ren.length, c0=ren.getChannelData(0), c1=ren.getChannelData(1);
     let pk=0, sq=0; for(let i=0;i<len;i++){ const a0=Math.abs(c0[i]), a1=Math.abs(c1[i]); if(a0>pk) pk=a0; if(a1>pk) pk=a1; sq+=c0[i]*c0[i]+c1[i]*c1[i]; }
